@@ -1,8 +1,10 @@
 import { Navigation } from "@/components/Navigation";
 import { HeroSection } from "@/components/HeroSection";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectListItem } from "@/components/ProjectListItem";
+import { ProjectModal } from "@/components/ProjectModal";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
+import { useProjectModal } from "@/hooks/useProjectModal";
 
 // Import project images
 import estateryImg from "@/assets/project-estatery.jpg";
@@ -70,6 +72,8 @@ const projects = [
 ];
 
 const Index = () => {
+  const { isOpen, selectedProject, openModal, closeModal } = useProjectModal();
+
   return (
     <div className="min-h-screen bg-background font-inter-tight">
       {/* Navigation */}
@@ -78,32 +82,18 @@ const Index = () => {
       {/* Hero Section */}
       <HeroSection />
       
-      {/* Featured Project */}
+      {/* Projects List */}
       <section className="py-16 md:py-24">
         <div className="container max-w-7xl mx-auto px-4">
-          <ProjectCard
-            image={projects[0].image}
-            title={projects[0].title}
-            date={projects[0].date}
-            description="Website Redesign: Improving user experience and modernizing design."
-            categories={projects[0].categories}
-            featured={true}
-          />
-        </div>
-      </section>
-      
-      {/* Projects Grid */}
-      <section className="py-16 md:py-24">
-        <div className="container max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-            {projects.slice(1).map((project, index) => (
-              <ProjectCard
-                key={index + 1}
-                image={project.image}
+          <div className="space-y-0">
+            {projects.map((project, index) => (
+              <ProjectListItem
+                key={index}
                 title={project.title}
                 date={project.date}
                 description={project.description}
                 categories={project.categories}
+                onClick={() => openModal(project)}
               />
             ))}
           </div>
@@ -115,6 +105,15 @@ const Index = () => {
       
       {/* Footer */}
       <Footer />
+      
+      {/* Project Modal */}
+      {selectedProject && (
+        <ProjectModal
+          isOpen={isOpen}
+          onClose={closeModal}
+          project={selectedProject}
+        />
+      )}
     </div>
   );
 };
