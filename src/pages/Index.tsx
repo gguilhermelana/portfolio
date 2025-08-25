@@ -1,3 +1,4 @@
+import { Navigation } from "@/components/Navigation";
 import { HeroSection } from "@/components/HeroSection";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ContactSection } from "@/components/ContactSection";
@@ -71,16 +72,33 @@ const projects = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-background font-inter-tight">
+      {/* Navigation */}
+      <Navigation />
+      
       {/* Hero Section */}
       <HeroSection />
+      
+      {/* Featured Project */}
+      <section className="py-16 md:py-24">
+        <div className="container max-w-7xl mx-auto px-4">
+          <ProjectCard
+            image={projects[0].image}
+            title={projects[0].title}
+            date={projects[0].date}
+            description="Website Redesign: Improving user experience and modernizing design."
+            categories={projects[0].categories}
+            featured={true}
+          />
+        </div>
+      </section>
       
       {/* Projects Grid */}
       <section className="py-16 md:py-24">
         <div className="container max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {projects.map((project, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            {projects.slice(1).map((project, index) => (
               <ProjectCard
-                key={index}
+                key={index + 1}
                 image={project.image}
                 title={project.title}
                 date={project.date}
