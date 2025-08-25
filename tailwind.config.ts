@@ -18,6 +18,17 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'inter-tight': ['Inter Tight', 'Inter', 'system-ui', 'sans-serif'],
+			},
+			fontSize: {
+				'hero': ['6.5rem', { lineHeight: '1', letterSpacing: '-0.02em' }],
+				'display': ['4rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+				'heading': ['2.5rem', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+				'body': ['1rem', { lineHeight: '1.6' }],
+				'small': ['0.875rem', { lineHeight: '1.5' }],
+				'caption': ['0.75rem', { lineHeight: '1.4' }],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -40,6 +51,10 @@ export default {
 					DEFAULT: 'hsl(var(--muted))',
 					foreground: 'hsl(var(--muted-foreground))'
 				},
+				subtle: {
+					DEFAULT: 'hsl(var(--subtle))',
+					foreground: 'hsl(var(--subtle-foreground))'
+				},
 				accent: {
 					DEFAULT: 'hsl(var(--accent))',
 					foreground: 'hsl(var(--accent-foreground))'
@@ -50,7 +65,8 @@ export default {
 				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
-					foreground: 'hsl(var(--card-foreground))'
+					foreground: 'hsl(var(--card-foreground))',
+					hover: 'hsl(var(--card-hover))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
