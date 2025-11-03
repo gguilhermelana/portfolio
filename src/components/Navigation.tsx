@@ -22,16 +22,16 @@ export function Navigation() {
               Guilherme <span className="text-muted-foreground">Lana</span>
             </h1>
           </div>
-          
+
           {/* Right side */}
           <div className="flex items-center gap-4">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               className="hidden sm:inline-flex rounded-full px-6 border-border hover:bg-subtle"
             >
               Let's Talk
             </Button>
-            
+
             <Button
               variant="ghost"
               size="icon"
@@ -41,11 +41,11 @@ export function Navigation() {
             >
               <Languages className="h-5 w-5" />
             </Button>
-            
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button 
-                  variant="ghost" 
+                <Button
+                  variant="ghost"
                   size="icon"
                   className="rounded-full p-2"
                 >
